@@ -4,7 +4,7 @@ Site WordPress local basé sur [Bedrock](https://roots.io/bedrock/), Composer et
 
 ## Prérequis
 
-- Docker (OrbStack ou Docker Desktop). PHP et Composer tournent dans le conteneur.
+- [OrbStack](https://orbstack.dev), qui sert le domaine `steezy.visual.local` en HTTPS sans modifier `/etc/hosts`. PHP et Composer tournent dans le conteneur.
 - Le thème **BionickWP**, acheté sur ThemeForest. Il n'est pas dans ce dépôt : ses images et son CSS ne sont pas sous licence GPL.
 
 ## Installation
@@ -16,8 +16,8 @@ Site WordPress local basé sur [Bedrock](https://roots.io/bedrock/), Composer et
    bin/setup.sh ../main_file_bionick/bionickwp
    ```
 
-Site : <http://localhost:8080>
-Admin : <http://localhost:8080/wp/wp-admin/>, avec `WP_ADMIN_USER` et `WP_ADMIN_PASSWORD` du fichier `.env`.
+Site : <https://steezy.visual.local>
+Admin : <https://steezy.visual.local/wp/wp-admin/>, avec `WP_ADMIN_USER` et `WP_ADMIN_PASSWORD` du fichier `.env`.
 
 `bin/install-theme.sh` copie le thème et corrige deux widgets incompatibles avec PHP 8 ainsi que le chemin du logo.
 

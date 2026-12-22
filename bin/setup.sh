@@ -20,4 +20,4 @@ fi
 wp plugin activate redux-framework meta-box contact-form-7
 wp theme activate bionickwp
 SH
-echo "Site prêt : http://localhost:8080"
+echo "Site prêt : https://steezy.visual.local"

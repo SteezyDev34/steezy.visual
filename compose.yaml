@@ -24,7 +24,10 @@ services:
       db:
         condition: service_healthy
     ports:
-      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:8080:80"
+    labels:
+      # OrbStack sert automatiquement ce domaine, sans toucher à /etc/hosts
+      dev.orbstack.domains: steezy.visual.local
     volumes:
       - .:/app
 
