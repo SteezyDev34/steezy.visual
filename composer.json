@@ -20,7 +20,8 @@
     "vlucas/phpdotenv": "^5.0",
     "wp-plugin/contact-form-7": "^6.2",
     "wp-plugin/meta-box": "^5.15",
-    "wp-plugin/redux-framework": "^4.5"
+    "wp-plugin/redux-framework": "^4.5",
+    "wp-plugin/wordpress-importer": "^0.9.7"
   },
   "config": {
     "optimize-autoloader": true,

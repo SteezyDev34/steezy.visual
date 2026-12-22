@@ -33,13 +33,31 @@ docker compose exec web wp --allow-root plugin list
 Les extensions s'ajoutent avec Composer, pas depuis l'admin, pour rester suivies dans `composer.json`.
 `docker compose down -v` efface la base de données.
 
-## Extensions du thème
+## Contenu de démo
 
-Installées par Composer : Redux Framework, Meta Box, Contact Form 7.
+```bash
+bin/import-demo.sh ../main_file_bionick
+```
 
-À récupérer séparément, car les liens de téléchargement du thème ne répondent plus (404) :
+À lancer une seule fois, sur un site vide. Les photos de la démo ne sont plus en ligne : le script les remplace par les trois photos livrées avec le thème, recadrées.
 
-- **Bionick Plugin** : demandé par le thème, à demander à l'auteur (webRedox).
-- **Visual Composer (WPBakery)** et **Revolution Slider** : extensions payantes.
+## Extensions
 
-Tant qu'elles manquent, le contenu de démonstration ne peut pas s'afficher comme sur la démo.
+Gérées par Composer (`composer install` les installe toutes) :
+
+| Paquet | Rôle |
+| --- | --- |
+| `wp-plugin/redux-framework` | Panneau « Bionick Options » (requis par le thème) |
+| `wp-plugin/meta-box` | Champs des pages et des projets (requis par le thème) |
+| `wp-plugin/contact-form-7` | Formulaire de contact (requis par le thème) |
+| `wp-plugin/wordpress-importer` | Import de la démo, désactivé ensuite |
+
+Absentes des dépôts Composer publics :
+
+| Extension | Situation |
+| --- | --- |
+| Bionick Plugin | Introuvable (404). Remplacé par `web/app/mu-plugins/bionick-compat.php`. |
+| Visual Composer (WPBakery) | Payant. Facultatif : ajoute l'éditeur visuel. Les pages de la démo s'affichent sans lui. |
+| Revolution Slider | Payant. Facultatif : utile seulement pour la démo 2 (Slideshow). |
+
+`bionick-compat.php` ne couvre pas les éléments « Bionick Blog » et « Bionick Portfolio » de Visual Composer ; les modèles de page Blog et Portfolio du thème les remplacent.
